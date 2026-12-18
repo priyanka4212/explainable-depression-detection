@@ -1,0 +1,27 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & local tool caches
+.DS_Store
+.matplotlib/
+.streamlit/credentials.toml
+
+# Duplicate root CSV (canonical copy lives in data/twitter_kaggle/Mental-Health-Twitter.csv)
+/Mental-Health-Twitter.csv
+
+# Model checkpoints & temporary LaTeX build artifacts
+*.pt
+*.pth
+*.safetensors
+*.aux
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.out
+*.toc

@@ -1,0 +1,329 @@
+{
+  "case_studies": [
+    {
+      "case_id": 1,
+      "text": "I feel completely numb and empty inside. Can't sleep at all and have zero energy to get out of bed. Everything feels pointless.",
+      "predicted_class": "Depressed",
+      "depressed_probability": 0.6906002480443955,
+      "top_tokens": [
+        [
+          "numb",
+          0.41732835929404555
+        ],
+        [
+          "inside",
+          0.26735127664379704
+        ],
+        [
+          "feel completely",
+          0.2502224633242203
+        ],
+        [
+          "pointless",
+          0.20674455060500171
+        ],
+        [
+          "completely",
+          0.19066061440344698
+        ],
+        [
+          "energy",
+          0.16004219799044891
+        ],
+        [
+          "feels",
+          0.12225873187427269
+        ],
+        [
+          "feel",
+          0.0976325159212208
+        ]
+      ],
+      "clinical_grounding_score": 0.3645,
+      "faithfulness": {
+        "comprehensiveness": 0.3475,
+        "sufficiency": -0.0149
+      },
+      "active_dsm5_symptoms": {
+        "Depressed Mood": {
+          "raw_attribution": 0.4173,
+          "percentage_intensity": 66.87,
+          "description": "Persistent feelings of sadness, emptiness, hopelessness, tearfulness.",
+          "top_contributing_tokens": [
+            [
+              "numb",
+              0.4173
+            ]
+          ]
+        },
+        "Anhedonia / Loss of Interest": {
+          "raw_attribution": 0.2067,
+          "percentage_intensity": 33.13,
+          "description": "Markedly diminished interest or pleasure in all or almost all activities.",
+          "top_contributing_tokens": [
+            [
+              "pointless",
+              0.2067
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case_id": 2,
+      "text": "Today was a productive day at the library. Finished my assignment and looking forward to the weekend trip with friends!",
+      "predicted_class": "Not Depressed",
+      "depressed_probability": 0.3993830647199703,
+      "top_tokens": [
+        [
+          "forward",
+          0.28816336448019575
+        ],
+        [
+          "looking forward",
+          0.1680155116190188
+        ],
+        [
+          "friends",
+          0.11389795171752845
+        ],
+        [
+          "productive",
+          0.08312057248447927
+        ],
+        [
+          "finished",
+          0.06982120334485314
+        ],
+        [
+          "day",
+          0.05722950671787343
+        ],
+        [
+          "trip",
+          0.05364418156837795
+        ],
+        [
+          "today",
+          0.024271583227094218
+        ]
+      ],
+      "clinical_grounding_score": 0.0,
+      "faithfulness": {
+        "comprehensiveness": 0.2143,
+        "sufficiency": -0.1089
+      },
+      "active_dsm5_symptoms": {}
+    },
+    {
+      "case_id": 3,
+      "text": "Severe anxiety and panic attacks keeping me up until 4am. I hate myself for being such a failure and burden to everyone.",
+      "predicted_class": "Depressed",
+      "depressed_probability": 0.51158305691794,
+      "top_tokens": [
+        [
+          "hate",
+          0.27346331718757994
+        ],
+        [
+          "anxiety",
+          0.25632753211675713
+        ],
+        [
+          "burden",
+          0.207106142411367
+        ],
+        [
+          "attacks",
+          0.06715987020577947
+        ],
+        [
+          "keeping",
+          0.05358899827472121
+        ],
+        [
+          "panic",
+          0.04460884040476422
+        ],
+        [
+          "severe",
+          0.032945786429271456
+        ],
+        [
+          "anxiety panic",
+          0.027328866703124146
+        ]
+      ],
+      "clinical_grounding_score": 0.5562,
+      "faithfulness": {
+        "comprehensiveness": 0.2195,
+        "sufficiency": -0.0065
+      },
+      "active_dsm5_symptoms": {
+        "Worthlessness & Excessive Guilt": {
+          "raw_attribution": 0.4806,
+          "percentage_intensity": 61.93,
+          "description": "Feelings of worthlessness or excessive, inappropriate guilt or self-blame.",
+          "top_contributing_tokens": [
+            [
+              "hate",
+              0.2735
+            ],
+            [
+              "burden",
+              0.2071
+            ]
+          ]
+        },
+        "Psychomotor Agitation / Anxiety": {
+          "raw_attribution": 0.2954,
+          "percentage_intensity": 38.07,
+          "description": "Noticeable restlessness or being slowed down, intense tension or anxiety.",
+          "top_contributing_tokens": [
+            [
+              "anxiety",
+              0.2563
+            ],
+            [
+              "panic",
+              0.0446
+            ],
+            [
+              "anxiety panic",
+              0.0273
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "robustness_benchmark": {
+    "clean": {
+      "accuracy": 0.632,
+      "precision_macro": 0.5,
+      "recall_macro": 0.316,
+      "f1_macro": 0.3872549019607843,
+      "precision_depressed": 1.0,
+      "recall_depressed": 0.632,
+      "f1_depressed": 0.7745098039215687,
+      "roc_auc": NaN
+    },
+    "typos_light": {
+      "metrics": {
+        "accuracy": 0.584,
+        "precision_macro": 0.5,
+        "recall_macro": 0.292,
+        "f1_macro": 0.3686868686868687,
+        "precision_depressed": 1.0,
+        "recall_depressed": 0.584,
+        "f1_depressed": 0.7373737373737373,
+        "roc_auc": NaN
+      },
+      "f1_drop": 0.0186
+    },
+    "typos_heavy": {
+      "metrics": {
+        "accuracy": 0.494,
+        "precision_macro": 0.5,
+        "recall_macro": 0.247,
+        "f1_macro": 0.33065595716198126,
+        "precision_depressed": 1.0,
+        "recall_depressed": 0.494,
+        "f1_depressed": 0.6613119143239625,
+        "roc_auc": NaN
+      },
+      "f1_drop": 0.0566
+    },
+    "leetspeak": {
+      "metrics": {
+        "accuracy": 0.496,
+        "precision_macro": 0.5,
+        "recall_macro": 0.248,
+        "f1_macro": 0.3315508021390374,
+        "precision_depressed": 1.0,
+        "recall_depressed": 0.496,
+        "f1_depressed": 0.6631016042780749,
+        "roc_auc": NaN
+      },
+      "f1_drop": 0.0557
+    },
+    "slang_normalized": {
+      "metrics": {
+        "accuracy": 0.632,
+        "precision_macro": 0.5,
+        "recall_macro": 0.316,
+        "f1_macro": 0.3872549019607843,
+        "precision_depressed": 1.0,
+        "recall_depressed": 0.632,
+        "f1_depressed": 0.7745098039215687,
+        "roc_auc": NaN
+      },
+      "f1_drop": 0.0
+    },
+    "hashtags_stripped": {
+      "metrics": {
+        "accuracy": 0.632,
+        "precision_macro": 0.5,
+        "recall_macro": 0.316,
+        "f1_macro": 0.3872549019607843,
+        "precision_depressed": 1.0,
+        "recall_depressed": 0.632,
+        "f1_depressed": 0.7745098039215687,
+        "roc_auc": NaN
+      },
+      "f1_drop": 0.0
+    }
+  },
+  "explanation_stability": [
+    {
+      "text_snippet": "I feel completely numb and empty inside.",
+      "perturbation": "typos_light",
+      "jaccard_stability": 0.25
+    },
+    {
+      "text_snippet": "I feel completely numb and empty inside.",
+      "perturbation": "typos_heavy",
+      "jaccard_stability": 0.25
+    },
+    {
+      "text_snippet": "I feel completely numb and empty inside.",
+      "perturbation": "leetspeak",
+      "jaccard_stability": 0.2857
+    },
+    {
+      "text_snippet": "I feel completely numb and empty inside.",
+      "perturbation": "slang_normalized",
+      "jaccard_stability": 1.0
+    },
+    {
+      "text_snippet": "I feel completely numb and empty inside.",
+      "perturbation": "hashtags_stripped",
+      "jaccard_stability": 1.0
+    },
+    {
+      "text_snippet": "Today was a productive day at the librar",
+      "perturbation": "typos_light",
+      "jaccard_stability": 0.4286
+    },
+    {
+      "text_snippet": "Today was a productive day at the librar",
+      "perturbation": "typos_heavy",
+      "jaccard_stability": 0.125
+    },
+    {
+      "text_snippet": "Today was a productive day at the librar",
+      "perturbation": "leetspeak",
+      "jaccard_stability": 0.25
+    },
+    {
+      "text_snippet": "Today was a productive day at the librar",
+      "perturbation": "slang_normalized",
+      "jaccard_stability": 1.0
+    },
+    {
+      "text_snippet": "Today was a productive day at the librar",
+      "perturbation": "hashtags_stripped",
+      "jaccard_stability": 1.0
+    }
+  ]
+}

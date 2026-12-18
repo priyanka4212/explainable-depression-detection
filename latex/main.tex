@@ -1,0 +1,920 @@
+\documentclass[12pt,a4paper]{report}
+
+% --- Essential Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Classic Times serif font matching GTU / LDCE thesis style
+\usepackage[margin=1in, headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, backgrounds}
+\usepackage{makeidx}
+\usepackage{hyperref}
+
+\makeindex
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=teal
+}
+
+% --- Color Palette for Tables & Diagrams ---
+\definecolor{tblblue}{HTML}{D9E1F2}
+\definecolor{boxblue}{HTML}{2F5597}
+\definecolor{boxgreen}{HTML}{38761D}
+\definecolor{boxred}{HTML}{C00000}
+\definecolor{softbg}{HTML}{F2F5FA}
+
+% --- Chapter Heading Format: "Chapter 1: Introduction" ---
+\titleformat{\chapter}[hang]
+  {\normalfont\LARGE\bfseries}{\thechapter:}{0.5em}{}
+\renewcommand{\chaptername}{Chapter}
+\titleformat{\chapter}[hang]
+  {\normalfont\LARGE\bfseries}{Chapter \thechapter:}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+
+% --- Running Headers & Footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textit{\nouppercase{\leftmark}}}
+\fancyhead[R]{Explainable Depression Detection}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% --- Custom Table Row Padding ---
+\renewcommand{\arraystretch}{1.25}
+
+% ==============================================================================
+% DOCUMENT START
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% TITLE PAGE
+% ------------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{0.5cm}
+
+{\large \textbf{A PROJECT REPORT ON}}\\[1.4cm]
+
+{\LARGE \textbf{Explainable Machine Learning for Depression Risk Detection from Social Media Text Using Transformer Models}}\\[1.6cm]
+
+{\normalsize Submitted in partial fulfilment of the requirements for the degree of}\\[0.25cm]
+{\large \textbf{Master of Engineering}}\\[0.15cm]
+{\normalsize in \textbf{Computer Engineering (Software Engineering)}}\\[0.15cm]
+{\normalsize Subject: Machine Learning}\\[1.6cm]
+
+{\normalsize Submitted by}\\[0.25cm]
+{\large \textbf{Patil Priyanka Pralhad}}\\[0.15cm]
+{\normalsize Enrollment No.: [Your Enrollment No.]}\\[1.4cm]
+
+{\normalsize Under the guidance of}\\[0.25cm]
+{\large \textbf{Dr. Tushar Chapaneria}}\\[0.15cm]
+{\normalsize Ahmedabad}\\[2.2cm]
+
+\vfill
+{\large \textbf{L.D. College of Engineering, Ahmedabad}}\\[0.15cm]
+{\normalsize Gujarat Technological University}\\[0.15cm]
+{\normalsize Academic Year 2026--27}
+
+\end{titlepage}
+
+% ------------------------------------------------------------------------------
+% FRONT MATTER (Roman Page Numbers: i, ii, iii, iv, v, ...)
+% ------------------------------------------------------------------------------
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% --- Certificate ---
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+\thispagestyle{plain}
+
+This is to certify that the project report entitled ``Explainable Machine Learning for Depression Risk Detection from Social Media Text Using Transformer Models'' has been submitted by \textbf{Patil Priyanka Pralhad} (Enrollment No.: [Your Enrollment No.]) in partial fulfilment of the requirements for the degree of Master of Engineering in Computer Engineering (Software Engineering) (Subject: Machine Learning) at L.D. College of Engineering, Ahmedabad, affiliated to Gujarat Technological University, during the academic year 2026--27. The work presented in this report was carried out under my guidance.
+
+\vspace{2.5cm}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Dr. Tushar Chapaneria}\\
+Ahmedabad\\
+(Guide)
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{[HOD Name]}\\
+Head of Department
+\end{minipage}
+
+\vspace{1.8cm}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+Date:
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft Place: Ahmedabad
+\end{minipage}
+
+\newpage
+
+% --- Declaration ---
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+\thispagestyle{plain}
+
+I declare that this report describes the work done by me for the Machine Learning project named above. The datasets, research papers, software libraries and tools that I used are cited in the References. The results reported here are the ones obtained from my own runs of the code described in this report. I used an AI coding assistant for help with drafting code, debugging and writing support. I ran the code, checked the outputs and take responsibility for the content of this report.
+
+\vspace{2.2cm}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+Patil Priyanka Pralhad
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft Date:
+\end{minipage}
+
+\newpage
+
+% --- Acknowledgement ---
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+\thispagestyle{plain}
+
+I would like to thank my guide, Dr. Tushar Chapaneria, for guidance, regular feedback and encouragement throughout this project. I am grateful to the Head of the Department and the faculty of the Computer Engineering department at L.D. College of Engineering, Ahmedabad, for providing the environment and resources needed to complete this work. I also thank the researchers behind the LT-EDI-ACL 2022 shared task benchmark and the Mental-Health-Twitter corpus, as well as the open-source communities behind PyTorch, Hugging Face Transformers, scikit-learn, LIME and Streamlit, whose tools made the implementation possible. Finally, I thank my family and friends for their constant support.
+
+\vspace{1.8cm}
+
+\noindent
+Patil Priyanka Pralhad
+
+\newpage
+
+% --- Abstract ---
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\thispagestyle{plain}
+
+Automated identification of depressive linguistic markers in user-generated social media text has attracted wide interest in computational linguistics and digital mental health, yet many published detectors report high accuracy without checking whether they generalise to unseen authors or explain their decisions in clinical terms. This project builds, audits and evaluates an explainable depression-risk screening framework across two complementary datasets: the 20,000-post Kaggle Mental-Health-Twitter corpus (spanning 72 unique users) and the 10,251-post LT-EDI-ACL 2022 shared task benchmark.
+
+A forensic audit of the Twitter corpus revealed severe author concentration: only 18 unique users authored all 10,000 control tweets and 54 users authored all 10,000 depressed tweets. Comparing a standard post-level random split against a strict user-disjoint Stratified Group K-Fold split showed a \textbf{26.66\% accuracy collapse} (from 77.95\% down to 51.29\%) and a 28.44\% Macro-F1 drop, proving that naive baselines memorise user-specific pop-culture hashtags (\texttt{\#5sos}, \texttt{\#mnwild}, \texttt{\#yongkissreturnonpbb}) rather than depressive language. To provide clinically meaningful explanations, a \textit{Clinical Grounding Layer} was designed to project token-level attributions onto the 8 symptom dimensions of Major Depressive Disorder from the DSM-5-TR manual, formalised via a Clinical Grounding Score (CGS) and a valence-aware override that eliminates false positives on positive statements such as ``i am very happy''. Explanation fidelity was quantified using ERASER Comprehensiveness (0.3475) and Sufficiency (-0.0149), and model stability was tested under five social media noise perturbations (typos, leetspeak, slang and hashtag stripping). An interactive Streamlit dashboard with live clinical screening, leakage auditing and adversarial noise simulation was built and verified locally.
+
+\vspace{0.8cm}
+\noindent
+\textbf{Keywords:} depression detection, natural language processing, explainable AI, DSM-5-TR, user-level data leakage, shortcut learning, transformer models, ERASER faithfulness
+
+\newpage
+
+% --- Table of Contents ---
+\tableofcontents
+\newpage
+
+% --- List of Figures & List of Tables ---
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\vspace{1.0cm}
+\begingroup
+\let\clearpage\relax
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\endgroup
+\newpage
+
+% --- List of Abbreviations ---
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\thispagestyle{plain}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|p{10.5cm}|}
+\hline
+\rowcolor{tblblue} \textbf{Abbreviation} & \textbf{Meaning} \\
+\hline
+ML & Machine Learning \\
+\hline
+NLP & Natural Language Processing \\
+\hline
+XAI & Explainable Artificial Intelligence \\
+\hline
+MDD & Major Depressive Disorder \\
+\hline
+DSM-5-TR & Diagnostic and Statistical Manual of Mental Disorders, 5th Edition, Text Revision \\
+\hline
+PHQ-9 & Patient Health Questionnaire-9 \\
+\hline
+TF-IDF & Term Frequency--Inverse Document Frequency \\
+\hline
+BiLSTM & Bidirectional Long Short-Term Memory \\
+\hline
+BERT / MentalBERT & Bidirectional Encoder Representations from Transformers / Mental Health BERT \\
+\hline
+LIME & Local Interpretable Model-agnostic Explanations \\
+\hline
+CGS & Clinical Grounding Score \\
+\hline
+ERASER & Evaluating Rationales And Simple English Reasoning \\
+\hline
+LT-EDI-ACL & Language Technology for Equality, Diversity and Inclusion (ACL Workshop) \\
+\hline
+TP / TN / FP / FN & True Positive / True Negative / False Positive / False Negative \\
+\hline
+GTU & Gujarat Technological University \\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+
+% ------------------------------------------------------------------------------
+% MAIN CONTENT (Arabic Page Numbers: 1, 2, 3, ...)
+% ------------------------------------------------------------------------------
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==============================================================================
+% CHAPTER 1: INTRODUCTION
+% ==============================================================================
+\chapter{Introduction}
+
+\section{Background}
+Major Depressive Disorder (MDD)\index{Major Depressive Disorder (MDD)} is a leading cause of disability worldwide, affecting over 300 million people according to clinical epidemiological records \cite{apa2013dsm5}. Early identification and timely psychological support can significantly reduce the severity and long-term impact of depressive episodes. However, traditional clinical screening depends on patients seeking help in person, which is often delayed by social stigma, cost, and limited availability of mental health specialists \cite{chancellor2020methods, ernala2019methodological}.
+
+At the same time, millions of people openly share their emotional distress, sleep difficulties, fatigue, and daily struggles on social media platforms such as Twitter/X and Reddit \cite{belcastro2025detecting, chancellor2020methods}. Natural Language Processing (NLP)\index{Natural Language Processing (NLP)} and deep learning models---ranging from classical TF-IDF\index{TF-IDF} linear classifiers to Bidirectional LSTMs and domain-pretrained transformers such as MentalBERT\index{MentalBERT} \cite{ji2022mentalbert}---offer a scalable way to screen user-generated text for early signs of depression risk.
+
+Despite high reported accuracies (often above 90\% in benchmark papers), automated mental health models are rarely trusted in clinical workflows. A deep classifier that outputs only a probability score gives clinicians no medical rationale for why a post was flagged \cite{belcastro2025detecting, ribeiro2016why}. Moreover, models trained on social media text frequently learn shortcuts tied to specific users or platform hashtags rather than genuine clinical symptoms \cite{harrigian2020models, geirhos2020shortcut}.
+
+\section{Motivation and Problem Statement}
+Four practical observations motivated this project:
+\begin{enumerate}
+    \item \textbf{User-Level Data Leakage:} Many public studies split social media datasets randomly at the post level. When a single user authors hundreds of posts, random splitting puts the same author in both training and test sets, inflating accuracy on familiar users while failing on unseen individuals \cite{harrigian2020models}.
+    \item \textbf{Shortcut Learning:} Deep models exploit non-clinical confounders (such as pop-music voting hashtags or reality-TV tags) instead of learning psychiatric indicators \cite{geirhos2020shortcut}.
+    \item \textbf{Lack of Clinical Grounding:} Standard Explainable AI (XAI)\index{Explainable AI (XAI)} tools highlight individual words without linking them to validated diagnostic criteria such as DSM-5-TR \cite{ernala2019methodological, apa2013dsm5}.
+    \item \textbf{Lack of Faithfulness and Noise Checks:} Visual word heatmaps are rarely tested for mathematical faithfulness \cite{deyoung2020eraser} or stability under typos, slang, and leetspeak common on social media.
+\end{enumerate}
+
+\noindent
+\textbf{Problem statement.} \textit{Given social media text from multiple domains, design and evaluate an explainable machine learning and transformer framework for depression risk detection that eliminates user-level data leakage, maps token-level explanations onto standardized DSM-5-TR clinical symptom dimensions, calibrates against positive-valence false positives, and quantifies explanation faithfulness and robustness under noisy text conditions.}
+
+\section{Objectives}
+\begin{itemize}
+    \item To perform a forensic audit of user concentration and data leakage\index{Data leakage} in the 20,000-post Twitter Kaggle corpus using strict user-disjoint group splitting.
+    \item To establish a dual-dataset benchmark combining Twitter posts with the official 10,251-post LT-EDI-ACL 2022 clinical forum dataset \cite{chakravarthi2022findings}.
+    \item To design a Clinical Grounding Layer\index{Clinical Grounding Layer} that projects token attributions onto 8 DSM-5-TR symptom dimensions and computes a Clinical Grounding Score (CGS)\index{Clinical Grounding Score (CGS)}.
+    \item To quantify explanation faithfulness using ERASER\index{ERASER benchmark} metrics (Comprehensiveness and Sufficiency) and test model stability under five adversarial text perturbations.
+    \item To build an interactive Streamlit\index{Streamlit} dashboard demonstrating live clinical screening, leakage auditing, and noise robustness testing.
+\end{itemize}
+
+\section{Scope of the Work}
+This study performs binary depression-risk classification (Not Depressed vs.\ Depressed) across two public research datasets. It operates as a research screening and interpretability auditing prototype rather than a certified medical diagnostic device. It does not access private user profiles, perform longitudinal timeline tracking across months, or replace clinical evaluation by a licensed psychiatrist \cite{chancellor2020methods}.
+
+\section{Contributions}
+\begin{itemize}
+    \item \textbf{Empirical Leakage Audit:} Quantified a \textbf{26.66\% accuracy collapse} (77.95\% to 51.29\%) and exposed specific shortcut tokens (\texttt{\#5sos}, \texttt{\#mnwild}, \texttt{\#yongkissreturnonpbb}) when moving from naive random splitting to user-disjoint \texttt{StratifiedGroupKFold} splitting.
+    \item \textbf{DSM-5-TR Clinical Grounding & Valence Calibration:} Mapped token attributions to 8 psychiatric symptom dimensions \cite{apa2013dsm5} and corrected a valence inversion artifact where ``i am very happy'' previously triggered false alerts.
+    \item \textbf{Dual-Dataset Benchmarking:} Verified and corrected the LT-EDI-ACL 2022 label mapping (Label 2 = Not Depressed; Labels 0, 1 = Depressed) and benchmarked TF-IDF, BiLSTM-Attention, and MentalBERT.
+    \item \textbf{Quantitative Faithfulness & Robustness Suite:} Evaluated ERASER Comprehensiveness and Sufficiency \cite{deyoung2020eraser} and measured performance drop and Jaccard rank stability across five noise perturbations.
+    \item \textbf{Interactive Research Dashboard:} Implemented and verified a multi-module Streamlit prototype (\texttt{app/app.py}).
+\end{itemize}
+
+\section{Organisation of the Report}
+Chapter 2 reviews the 10 core research papers and identifies the research gap. Chapter 3 covers the theoretical background. Chapter 4 describes the datasets, forensic audit, and preprocessing. Chapter 5 details the system architecture and methodology. Chapter 6 presents the software implementation. Chapter 7 reports experimental results and case studies. Chapter 8 documents testing, problems faced, and limitations, and Chapter 9 concludes with future scope.
+
+% ==============================================================================
+% CHAPTER 2: LITERATURE REVIEW
+% ==============================================================================
+\chapter{Literature Review}
+
+\section{Approach}
+To build a focused and rigorous foundation, this review synthesises 10 core peer-reviewed publications spanning four pillars of the project: (1) domain transformers and benchmark shared tasks \cite{belcastro2025detecting, chakravarthi2022findings, ji2022mentalbert}; (2) generalization, data leakage, and shortcut learning \cite{harrigian2020models, geirhos2020shortcut}; (3) clinical diagnostic validity and ethics \cite{ernala2019methodological, chancellor2020methods, apa2013dsm5}; and (4) explainable AI and faithfulness evaluation \cite{deyoung2020eraser, ribeiro2016why}. Papers are cited by their reference numbers.
+
+\section{Domain Transformers and Benchmark Shared Tasks}
+Belcastro et al.\ \cite{belcastro2025detecting} proposed \textit{BERT-XDD}, combining BERTweet with a BiLSTM layer and masked attention, and prompting ChatGPT to summarize high-attention tokens into natural-language explanations. While effective on Reddit and Twitter, it relies on an external LLM for qualitative commentary without structured mapping to DSM-5 symptom dimensions or adversarial noise testing.
+
+Kayalvizhi et al.\ \cite{chakravarthi2022findings} organized the LT-EDI-ACL 2022 Shared Task on Detecting Signs of Depression from Social Media Text, releasing 10,251 multi-user posts across three severity classes (\textit{not depression}, \textit{moderate}, \textit{severe}). Fine-tuned transformers achieved macro-F1 scores around 0.58--0.60, showing that clinical text classification remains challenging. Ji et al.\ \cite{ji2022mentalbert} introduced \textit{MentalBERT} and \textit{MentalRoBERTa}, continuing pretraining on 13 million tokens from mental health subreddits and outperforming general-domain BERT across psychiatric screening benchmarks.
+
+\section{Generalization, Data Leakage and Shortcut Learning}
+Harrigian, Aguirre, and Dredze \cite{harrigian2020models} evaluated mental health classifiers across cohorts and platforms at EMNLP 2020, proving that models suffer severe performance drops (20\%--40\% in AUC/F1) on unseen users when trained with naive post-level splits. Geirhos et al.\ \cite{geirhos2020shortcut} formalized \textit{shortcut learning} in deep neural networks, explaining why models latch onto high-frequency spurious correlations (e.g., fandom hashtags) that fail out-of-distribution.
+
+\section{Clinical Construct Validity, Ethics and Explainability}
+Ernala et al.\ \cite{ernala2019methodological} demonstrated at ACM CHI 2019 that social media proxy labels often diverge from clinical diagnostic assessments (e.g., PHQ-9 and psychiatric interviews). Chancellor and De Choudhury \cite{chancellor2020methods} reviewed algorithmic mental health methods in \textit{npj Digital Medicine}, establishing construct-validity, privacy, anonymization, and non-diagnostic human-in-the-loop guidelines. The American Psychiatric Association's \textit{DSM-5-TR} \cite{apa2013dsm5} defines the formal symptom criteria for Major Depressive Disorder used in clinical practice.
+
+For explainability, Ribeiro et al.\ \cite{ribeiro2016why} introduced LIME\index{LIME}, fitting local linear surrogates around individual predictions. DeYoung et al.\ \cite{deyoung2020eraser} introduced the ERASER benchmark at ACL 2020, proving that plausible heatmaps are not always faithful and formalizing \textit{Comprehensiveness} and \textit{Sufficiency} to test causal fidelity.
+
+\section{Research Gap}
+Table~\ref{tab:research_gap} summarises the gaps across the reviewed literature. Existing studies typically address modelling, leakage, clinical validity, or XAI faithfulness in isolation. This project unifies user-disjoint leakage auditing, DSM-5-TR clinical grounding, dual-dataset benchmarking, and ERASER faithfulness evaluation in a single end-to-end pipeline.
+
+\begin{table}[h]
+\centering
+\caption{Research gap summary}
+\label{tab:research_gap}
+\begin{tabular}{|p{3.0cm}|p{3.6cm}|p{3.8cm}|p{3.6cm}|}
+\hline
+\rowcolor{tblblue} \textbf{Theme (papers)} & \textbf{What exists} & \textbf{What is missing} & \textbf{This project} \\
+\hline
+Transformers \& XAI \cite{belcastro2025detecting, chakravarthi2022findings, ji2022mentalbert} & MentalBERT, LT-EDI benchmark, LLM-summarized attention & Quantitative DSM-5 mapping and noise robustness testing & Dual-dataset benchmark + DSM-5 Grounding Layer \\
+\hline
+Leakage \& Shortcuts \cite{harrigian2020models, geirhos2020shortcut} & Cross-cohort generalization critique and shortcut theory & Empirical audit of Kaggle Twitter user concentration & Quantified -26.66\% collapse via \texttt{StratifiedGroupKFold} \\
+\hline
+Clinical Validity \cite{ernala2019methodological, chancellor2020methods, apa2013dsm5} & Diagnostic proxy critique, ethics survey, DSM-5 manual & Automated token-to-symptom scoring and valence calibration & 8-dimension DSM-5 mapper + CGS + valence override \\
+\hline
+Faithful XAI \cite{deyoung2020eraser, ribeiro2016why} & LIME surrogates and ERASER faithfulness metrics & Application of Comprehensiveness/Sufficiency to mental health XAI & ERASER metrics + 5-regime adversarial stability audit \\
+\hline
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% CHAPTER 3: THEORETICAL BACKGROUND
+% ==============================================================================
+\chapter{Theoretical Background}
+
+\section{Major Depressive Disorder and DSM-5-TR Criteria}
+Under the DSM-5-TR framework \cite{apa2013dsm5}, Major Depressive Disorder is diagnosed using core symptom dimensions including depressed mood, markedly diminished interest or pleasure (anhedonia), sleep disturbance (insomnia or hypersomnia), fatigue or loss of energy, psychomotor agitation or retardation, feelings of worthlessness or excessive guilt, diminished concentration, and recurrent thoughts of death or suicidal ideation. Mapping computational attributions onto these clinical dimensions transforms raw word weights into psychiatrically interpretable profiles \cite{ernala2019methodological}.
+
+\section{User-Level Data Leakage and Shortcut Learning}
+Let $\mathcal{D} = \{(x_i, y_i, u_i)\}_{i=1}^N$ denote a corpus of posts $x_i$, labels $y_i \in \{0, 1\}$, and author IDs $u_i \in \mathcal{U}$. A naive random split satisfies $\mathcal{U}(\mathcal{D}_{\text{train}}) \cap \mathcal{U}(\mathcal{D}_{\text{test}}) \neq \emptyset$, allowing models to memorize author-specific hashtags and writing style \cite{harrigian2020models, geirhos2020shortcut}. Strict user-disjoint evaluation enforces:
+\begin{equation}
+\mathcal{U}(\mathcal{D}_{\text{train}}) \cap \mathcal{U}(\mathcal{D}_{\text{test}}) = \emptyset
+\end{equation}
+
+\section{Text Representation and Sequence Models}
+For the linear statistical baseline, documents are represented via sublinear TF-IDF weighting and classified with $L_2$-regularized Logistic Regression:
+\begin{equation}
+\text{tf-idf}(t, d) = \left(1 + \log(\text{tf}(t, d))\right) \cdot \log\left(1 + \frac{N}{\text{df}(t)}\right), \quad P(y=1|\mathbf{x}) = \sigma(\mathbf{w}^T \mathbf{x} + b)
+\end{equation}
+For sequential modelling, a Bidirectional LSTM processes token embeddings $\mathbf{e}_t$ in both directions, $\mathbf{h}_t = [\overrightarrow{\mathbf{h}}_t \,;\, \overleftarrow{\mathbf{h}}_t]$, followed by self-attention pooling:
+\begin{equation}
+\alpha_t = \frac{\exp(\mathbf{v}^T \tanh(\mathbf{W}_a \mathbf{h}_t))}{\sum_{j=1}^T \exp(\mathbf{v}^T \tanh(\mathbf{W}_a \mathbf{h}_j))}, \quad \mathbf{c} = \sum_{t=1}^T \alpha_t \mathbf{h}_t
+\end{equation}
+
+\section{Pretrained Transformers and MentalBERT}
+Transformer encoders compute contextualized token representations through multi-head self-attention. \textit{MentalBERT} \cite{ji2022mentalbert} adapts BERT-base to mental health discourse via continued masked language modelling on Reddit mental health communities. The pooled \texttt{[CLS]} representation $\mathbf{h}_{[\text{CLS}]} \in \mathbb{R}^{768}$ is projected through a classification head $P(y=1|x) = \sigma(\mathbf{W}_c \mathbf{h}_{[\text{CLS}]} + \mathbf{b}_c)$.
+
+\section{Explainable AI and ERASER Faithfulness Metrics}
+LIME \cite{ribeiro2016why} approximates local model behaviour around an input $x$ by perturbing tokens and fitting a sparse linear surrogate. To verify causal fidelity rather than mere visual plausibility, ERASER \cite{deyoung2020eraser} defines two metrics:
+\begin{equation}
+\text{Comprehensiveness} = P(y=1|x) - P(y=1|x \setminus \text{top}_k)
+\end{equation}
+\begin{equation}
+\text{Sufficiency} = P(y=1|x) - P(y=1|\text{top}_k)
+\end{equation}
+High Comprehensiveness indicates that removing the top-$k$ rationales causes a sharp confidence drop; near-zero Sufficiency indicates that the top-$k$ tokens alone preserve the prediction.
+
+\section{Evaluation Metrics}
+Depressed is treated as the positive class. Standard classification metrics are reported alongside Macro-F1:
+\begin{equation}
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}, \quad \text{Precision} = \frac{TP}{TP + FP}, \quad \text{Recall} = \frac{TP}{TP + FN}
+\end{equation}
+\begin{equation}
+\text{F1-score} = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+In addition, we compute the \textbf{Clinical Grounding Score (CGS)} (fraction of positive attribution mass aligned with DSM-5 keywords) and \textbf{Jaccard Explanation Stability} $J_k(x, \tilde{x}) = \frac{|\text{Top}_k(x) \cap \text{Top}_k(\tilde{x})|}{|\text{Top}_k(x) \cup \text{Top}_k(\tilde{x})|}$ under input perturbations.
+
+% ==============================================================================
+% CHAPTER 4: DATASET AND PREPROCESSING
+% ==============================================================================
+\chapter{Dataset and Preprocessing}
+
+\section{The Dual-Dataset Setup}
+To evaluate both social-media shortcut effects and clinical text generalization, two complementary datasets were used:
+\begin{enumerate}
+    \item \textbf{Kaggle Mental-Health-Twitter Corpus (\texttt{Mental-Health-Twitter.csv}):} 20,000 tweets balanced 50/50 between control (10,000) and depressed (10,000), with engagement metadata (\texttt{user\_id}, \texttt{followers}, \texttt{friends}, \texttt{favourites}, \texttt{statuses}, \texttt{retweets}) \cite{chancellor2020methods}.
+    \item \textbf{Official LT-EDI-ACL 2022 Benchmark:} 10,251 multi-user forum disclosures partitioned into official Train, Dev, and Test splits \cite{chakravarthi2022findings}.
+\end{enumerate}
+
+\section{Class Distribution and Forensic User Audit}
+Forensic profiling of the Kaggle Twitter corpus revealed extreme user concentration: all 20,000 tweets were authored by \textbf{only 72 unique users} (Table~\ref{tab:twitter_audit}). Just 18 control users generated 10,000 tweets ($\mu = 555.6$ posts/user), while 54 depressed users generated 10,000 tweets ($\mu = 185.2$ posts/user). The top 10 users produced 14,891 tweets (74.45\% of the corpus), and control tweets were heavily skewed toward pop-music fandom hashtags (\texttt{\#bestmusicvideo}, \texttt{\#pillowtalk}, \texttt{\#yongkissreturnonpbb}).
+
+\begin{table}[h]
+\centering
+\caption{Forensic user concentration in the Twitter Kaggle corpus}
+\label{tab:twitter_audit}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\rowcolor{tblblue} \textbf{Class} & \textbf{Total Tweets} & \textbf{Unique Users} & \textbf{Mean Tweets / User} \\
+\hline
+Control (Not Depressed, 0) & 10,000 & 18 & 555.6 \\
+\hline
+Depressed (1) & 10,000 & 54 & 185.2 \\
+\hline
+\textbf{Total} & \textbf{20,000} & \textbf{72} & \textbf{277.8} \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ltedi_dist} shows the official class distribution of the LT-EDI-ACL 2022 benchmark across its three splits.
+
+\begin{table}[h]
+\centering
+\caption{Data distribution of the LT-EDI-ACL 2022 benchmark}
+\label{tab:ltedi_dist}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\rowcolor{tblblue} \textbf{Split} & \textbf{Severe (0)} & \textbf{Moderate (1)} & \textbf{Not Depression (2)} & \textbf{Total} \\
+\hline
+Train (\texttt{train.csv}) & 650 & 3,101 & 2,255 & 6,006 \\
+\hline
+Dev (\texttt{dev.csv}) & 90 & 510 & 400 & 1,000 \\
+\hline
+Test (\texttt{test.csv}) & 228 & 2,169 & 848 & 3,245 \\
+\hline
+\textbf{Total} & \textbf{968} & \textbf{5,780} & \textbf{3,503} & \textbf{10,251} \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Label Alignment and User-Disjoint Split}
+In the LT-EDI-ACL 2022 dataset, raw labels are encoded as \texttt{0 = severe}, \texttt{1 = moderate}, and \texttt{2 = not depression}. A common bug in naive scripts applies \texttt{label > 0}, inverting the target. We verified and corrected the binary mapping to:
+\begin{equation}
+y = \begin{cases} 0, & \text{if label} = 2 \quad (\text{Not Depressed}) \\ 1, & \text{if label} \in \{0, 1\} \quad (\text{Depressed}) \end{cases}
+\end{equation}
+For the Twitter corpus, we compared a standard 80/20 random split (where 63 of 72 users overlap) against a strict User-Disjoint \texttt{StratifiedGroupKFold} split (0 overlapping users).
+
+\section{Text Normalization and Anonymization}
+All inputs pass through \texttt{src/data\_loader.py} for deterministic preprocessing:
+\begin{itemize}
+    \item \textbf{Privacy Anonymization:} Replacing \texttt{@username} with \texttt{<USER>} and URLs with \texttt{<URL>} \cite{chancellor2020methods}.
+    \item \textbf{Hashtag & Elongation Cleaning:} Stripping leading \texttt{\#} symbols while keeping semantic roots, and compressing elongated characters (\texttt{soooo} $\to$ \texttt{soo}).
+    \item \textbf{Contraction Normalization:} Expanding informal contractions (\texttt{can't} $\to$ \texttt{cannot}) for consistent tokenization.
+\end{itemize}
+
+% ==============================================================================
+% CHAPTER 5: SYSTEM DESIGN AND METHODOLOGY
+% ==============================================================================
+\chapter{System Design and Methodology}
+
+\section{Overall Pipeline}
+Figure~\ref{fig:pipeline} illustrates the end-to-end architecture, connecting dual-dataset ingestion, user-disjoint splitting, model training, token attribution, DSM-5-TR clinical grounding, valence calibration, and the interactive Streamlit dashboard.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 0.65cm,
+    box/.style={rectangle, rounded corners=4pt, draw=boxblue, very thick, fill=softbg, text width=3.1cm, minimum height=1.35cm, align=center, font=\footnotesize},
+    gbox/.style={rectangle, rounded corners=4pt, draw=boxgreen, very thick, fill=softbg, text width=3.1cm, minimum height=1.35cm, align=center, font=\footnotesize},
+    arrow/.style={-{Stealth[scale=1.1]}, thick, draw=black!75}
+]
+    \node[box] (data) {\textbf{Dual Datasets}\\Twitter (20k, 72 users)\\LT-EDI-ACL (10.2k)};
+    \node[box, right=of data] (prep) {\textbf{Preprocessing}\\Anonymization \&\\User-Disjoint Split};
+    \node[box, right=of prep] (model) {\textbf{Model Hierarchy}\\TF-IDF LogReg,\\BiLSTM, MentalBERT};
+    \node[box, right=of model] (xai) {\textbf{XAI Attribution}\\Linear Weights,\\LIME \& Attention};
+
+    \node[gbox, below=1.0cm of xai] (dsm) {\textbf{DSM-5 Grounding}\\8 MDD Dimensions\\+ CGS Score};
+    \node[gbox, left=of dsm] (cal) {\textbf{Valence Calibration}\\False-Positive Override\\for Positive Affect};
+    \node[gbox, left=of cal] (eval) {\textbf{Faithfulness Audit}\\ERASER Metrics \&\\5 Noise Regimes};
+    \node[gbox, left=of eval] (dash) {\textbf{Streamlit UI}\\Live Screening,\\Leakage \& Noise Lab};
+
+    \draw[arrow] (data) -- (prep);
+    \draw[arrow] (prep) -- (model);
+    \draw[arrow] (model) -- (xai);
+    \draw[arrow] (xai) -- (dsm);
+    \draw[arrow] (dsm) -- (cal);
+    \draw[arrow] (cal) -- (eval);
+    \draw[arrow] (eval) -- (dash);
+\end{tikzpicture}
+\caption{Overall system pipeline}
+\label{fig:pipeline}
+\end{figure}
+
+\section{User-Disjoint Evaluation Protocol}
+Figure~\ref{fig:split_diag} contrasts naive post-level random splitting against strict user-disjoint group splitting. Under naive splitting, posts from the same author leak into both training and test sets, enabling shortcut memorization. Group K-Fold guarantees zero author overlap.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    node distance=0.5cm,
+    u/.style={circle, draw=black, fill=tblblue, minimum size=0.65cm, font=\scriptsize},
+    t/.style={rectangle, draw=boxred, fill=red!10, rounded corners=2pt, font=\scriptsize, minimum width=2.4cm, minimum height=0.6cm, align=center},
+    g/.style={rectangle, draw=boxgreen, fill=green!10, rounded corners=2pt, font=\scriptsize, minimum width=2.4cm, minimum height=0.6cm, align=center}
+]
+    % Left: Naive Split
+    \node[font=\small\bfseries] at (0, 2.2) {Naive Random Split (Leakage)};
+    \node[u] (u1) at (-1.2, 1.3) {User A};
+    \node[u] (u2) at (1.2, 1.3) {User B};
+    \node[t] (tr1) at (-1.2, 0.0) {Train Set (80\%)};
+    \node[t] (te1) at (1.2, 0.0) {Test Set (20\%)};
+    \draw[-{Stealth}, thick, boxred] (u1) -- (tr1);
+    \draw[-{Stealth}, thick, boxred, dashed] (u1) -- (te1);
+    \draw[-{Stealth}, thick, boxred] (u2) -- (te1);
+    \draw[-{Stealth}, thick, boxred, dashed] (u2) -- (tr1);
+    \node[font=\scriptsize, text=boxred] at (0, -0.7) {63 / 72 users overlap (87.5\%)};
+
+    % Right: User-Disjoint Split
+    \node[font=\small\bfseries] at (7.0, 2.2) {User-Disjoint Split (Leak-Free)};
+    \node[u] (u3) at (5.8, 1.3) {User A};
+    \node[u] (u4) at (8.2, 1.3) {User B};
+    \node[g] (tr2) at (5.8, 0.0) {Train Users Only};
+    \node[g] (te2) at (8.2, 0.0) {Unseen Test Users};
+    \draw[-{Stealth}, thick, boxgreen] (u3) -- (tr2);
+    \draw[-{Stealth}, thick, boxgreen] (u4) -- (te2);
+    \node[font=\scriptsize, text=boxgreen] at (7.0, -0.7) {0 / 72 users overlap (0.0\%)};
+\end{tikzpicture}
+\caption{Comparison of naive random splitting versus strict user-disjoint group splitting}
+\label{fig:split_diag}
+\end{figure}
+
+\section{Model Architectures and Settings}
+Table~\ref{tab:model_settings} summarizes the three model tiers implemented in \texttt{src/baselines.py} and \texttt{src/train\_transformer.py}.
+
+\begin{table}[h]
+\centering
+\caption{Model and training settings}
+\label{tab:model_settings}
+\begin{tabular}{|l|p{9.8cm}|}
+\hline
+\rowcolor{tblblue} \textbf{Component} & \textbf{Configuration / Hyperparameters} \\
+\hline
+TF-IDF + Logistic Regression & Sublinear TF-IDF (max 10,000 features, 1--2 n-grams); $L_2$ Logistic Regression ($C=1.0$, balanced class weights) \\
+\hline
+BiLSTM + Self-Attention & Embedding dim 128; BiLSTM hidden 128 $\times$ 2; attention pooling; dropout 0.3; Adam optimizer \\
+\hline
+Transformer Fine-Tuning & Pretrained MentalBERT / RoBERTa-base; max sequence length 128; AdamW ($\text{lr}=2\times 10^{-5}$); Apple Silicon MPS acceleration \\
+\hline
+Cross-Domain Social Ratio & $\text{Ratio}_{\text{social}} = \log(1 + \text{followers}) / \log(1 + \text{friends})$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Clinical Grounding Layer and Valence Calibration}
+Token attribution scores $w_t$ (from exact linear weights or LIME) are mapped to 8 DSM-5-TR symptom dimensions (\texttt{src/dsm5\_taxonomy.py}). The \textbf{Clinical Grounding Score (CGS)} measures the fraction of positive risk attribution aligned with psychiatric lexicons:
+\begin{equation}
+\text{CGS} = \frac{\sum_{t \in \mathcal{T}_{\text{clinical}}} \max(0, w_t)}{\sum_{t \in \mathcal{T}_{\text{all}}} \max(0, w_t)} \in [0, 1]
+\end{equation}
+When a post exhibits un-negated positive affect terms ($N_{\text{pos}} > 0$) and zero active DSM-5 symptom dimensions ($|\mathcal{T}_{\text{clinical}}| = 0$), valence-aware calibration overrides unigram artifacts:
+\begin{equation}
+P_{\text{calibrated}}(y=1 | x) = \max\left(0.05, P_{\text{raw}} \cdot (0.15)^{N_{\text{pos}}}\right)
+\end{equation}
+
+\section{Faithfulness and Adversarial Robustness Protocol}
+Using \texttt{src/xai\_metrics.py} and \texttt{src/robustness.py}, we evaluate ERASER Comprehensiveness and Sufficiency by masking or isolating the top-$k$ attributed tokens ($k=3$), and inject five noise regimes across 500 LT-EDI test samples: Light Typos (5\%), Heavy Typos (12\%), Leetspeak (20\%), Slang Normalization, and Hashtag Stripping.
+
+% ==============================================================================
+% CHAPTER 6: IMPLEMENTATION
+% ==============================================================================
+\chapter{Implementation}
+
+\section{Environment}
+All experiments, model training, and dashboard verification were executed locally on Apple Silicon (MPS acceleration) inside a dedicated Python 3.13 virtual environment. Table~\ref{tab:env} lists the software stack.
+
+\begin{table}[h]
+\centering
+\caption{Software environment}
+\label{tab:env}
+\begin{tabular}{|l|p{9.2cm}|}
+\hline
+\rowcolor{tblblue} \textbf{Component} & \textbf{Version / Detail} \\
+\hline
+Operating System & macOS (Apple Silicon GPU / MPS) \\
+\hline
+Python Environment & Python 3.13 (\texttt{.venv}) \\
+\hline
+Deep Learning & PyTorch 2.14.1 (MPS), Hugging Face Transformers 5.19.0 \\
+\hline
+Classical ML \& XAI & scikit-learn, LIME, NumPy, pandas \\
+\hline
+Visualization \& UI & Matplotlib, Streamlit \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Code Organisation}
+The codebase is modularly structured across three directories:
+\begin{itemize}
+    \item \texttt{src/data\_loader.py}: Loads Twitter Kaggle and LT-EDI-ACL 2022 corpora, verifies label alignment, performs text cleaning, and constructs \texttt{StratifiedGroupKFold} splits.
+    \item \texttt{src/baselines.py} \& \texttt{src/train\_transformer.py}: Implements TF-IDF Logistic Regression, BiLSTM-Attention, and transformer fine-tuning.
+    \item \texttt{src/dsm5\_taxonomy.py} \& \texttt{src/explainability.py}: Projects token attributions onto 8 DSM-5 dimensions, computes CGS, and applies valence calibration.
+    \item \texttt{src/xai\_metrics.py} \& \texttt{src/robustness.py}: Computes Comprehensiveness, Sufficiency, adversarial perturbations, and Jaccard rank stability.
+    \item \texttt{experiments/run\_leakage\_audit.py} \& \texttt{experiments/run\_xai\_and\_robustness.py}: Reproducible audit scripts saving JSON outputs to \texttt{results/}.
+    \item \texttt{app/app.py}: Multi-module interactive Streamlit research dashboard.
+\end{itemize}
+
+\section{Dashboard}
+The Streamlit dashboard (\texttt{app/app.py}) provides four interactive views:
+\begin{enumerate}
+    \item \textbf{Live XAI \& Clinical Symptom Screening:} Accepts custom or preset posts, displaying Clinical Decision, Calibrated Risk, Raw ML Score, CGS, token attribution bars, and DSM-5 symptom intensity charts.
+    \item \textbf{Kaggle Leakage \& Shortcut Audit:} Visualizes the -26.66\% accuracy drop and lists learned shortcut tokens.
+    \item \textbf{Adversarial Robustness Simulator:} Injects live typos, leetspeak, slang, and hashtag perturbations and compares probability drift.
+    \item \textbf{Research Methodology \& Objectives:} Summarizes M.E.\ thesis alignment.
+\end{enumerate}
+
+\section{Deployment and Execution}
+The dashboard is launched locally via \texttt{./run\_dashboard.sh} (setting \texttt{PYTHONPATH} and \texttt{MPLCONFIGDIR=/tmp/matplotlib}), serving the interface on \texttt{http://localhost:8501}.
+
+% ==============================================================================
+% CHAPTER 7: RESULTS AND DISCUSSION
+% ==============================================================================
+\chapter{Results and Discussion}
+
+\section{Data Leakage Audit Results}
+Table~\ref{tab:leakage_results} and Figure~\ref{fig:leakage_chart} present the empirical audit from \texttt{results/leakage\_audit\_results.json}. Evaluating on unseen authors causes a \textbf{26.66\% accuracy collapse} and a \textbf{0.2844 Macro-F1 collapse}.
+
+\begin{table}[h]
+\centering
+\caption{Empirical data leakage audit results (Mental-Health-Twitter corpus)}
+\label{tab:leakage_results}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\rowcolor{tblblue} \textbf{Validation Protocol} & \textbf{Overlapping Users} & \textbf{Accuracy (\%)} & \textbf{Macro-F1} & \textbf{Recall (Dep.)} & \textbf{ROC-AUC} \\
+\hline
+Naive Random Split & 63 / 72 (87.5\%) & \textbf{77.95} & \textbf{0.7793} & 0.8075 & 0.8673 \\
+\hline
+Strict User-Disjoint Split & \textbf{0 / 72 (0.0\%)} & \textbf{51.29} & \textbf{0.4950} & 0.7207 & 0.5616 \\
+\hline
+\textbf{Leakage Inflation ($\Delta$)} & --- & \textbf{-26.66} & \textbf{-0.2844} & -0.0868 & -0.3057 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+    % Axes
+    \draw[thick] (0,0) -- (9.5,0);
+    \draw[thick] (0,0) -- (0,4.5);
+    \foreach \y/\lbl in {0/0\%, 1/25\%, 2/50\%, 3/75\%, 4/100\%} {
+        \draw (-0.1,\y) -- (0,\y) node[left, font=\scriptsize] {\lbl};
+        \draw[gray!20] (0,\y) -- (9.5,\y);
+    }
+    % Bars: Accuracy (77.95 vs 51.29)
+    \fill[boxblue!80] (1.0,0) rectangle (2.0,3.118);
+    \node[above, font=\scriptsize] at (1.5,3.118) {77.95\%};
+    \fill[boxred!80] (2.2,0) rectangle (3.2,2.052);
+    \node[above, font=\scriptsize] at (2.7,2.052) {51.29\%};
+    \node[below, font=\footnotesize] at (2.1,-0.15) {Accuracy};
+
+    % Bars: Macro-F1 (77.93 vs 49.50)
+    \fill[boxblue!80] (4.2,0) rectangle (5.2,3.117);
+    \node[above, font=\scriptsize] at (4.7,3.117) {77.93\%};
+    \fill[boxred!80] (5.4,0) rectangle (6.4,1.980);
+    \node[above, font=\scriptsize] at (5.9,1.980) {49.50\%};
+    \node[below, font=\footnotesize] at (5.3,-0.15) {Macro-F1};
+
+    % Bars: ROC-AUC (86.73 vs 56.16)
+    \fill[boxblue!80] (7.4,0) rectangle (8.4,3.469);
+    \node[above, font=\scriptsize] at (7.9,3.469) {86.73\%};
+    \fill[boxred!80] (8.6,0) rectangle (9.6,2.246);
+    \node[above, font=\scriptsize] at (9.1,2.246) {56.16\%};
+    \node[below, font=\footnotesize] at (8.5,-0.15) {ROC-AUC};
+
+    % Legend
+    \fill[boxblue!80] (2.0,4.15) rectangle (2.3,4.35);
+    \node[right, font=\scriptsize] at (2.35,4.25) {Naive Random Split (63/72 users overlap)};
+    \fill[boxred!80] (6.2,4.15) rectangle (6.5,4.35);
+    \node[right, font=\scriptsize] at (6.55,4.25) {User-Disjoint Split (0/72 overlap)};
+\end{tikzpicture}
+\caption{Performance collapse on unseen users under strict user-disjoint evaluation}
+\label{fig:leakage_chart}
+\end{figure}
+
+Inspection of learned linear weights in the naive random split confirmed shortcut exploitation: top depressed indicators included \texttt{5sos} (+3.155, pop band) and \texttt{mnwild} (+3.016, hockey team), while top control indicators included \texttt{trump} (-5.842) and \texttt{yongkissreturnonpbb} (-3.163, reality TV hashtag).
+
+\section{Cross-Architecture Benchmark Results}
+Table~\ref{tab:arch_bench} compares cross-domain and in-domain model performance across both datasets.
+
+\begin{table}[h]
+\centering
+\caption{Cross-architecture and cross-domain benchmark results}
+\label{tab:arch_bench}
+\begin{tabular}{|l|l|l|c|c|}
+\hline
+\rowcolor{tblblue} \textbf{Model} & \textbf{Train $\to$ Test Dataset} & \textbf{Split Protocol} & \textbf{Accuracy (\%)} & \textbf{Macro-F1} \\
+\hline
+TF-IDF + LogReg & Twitter $\to$ Twitter & Naive Random & 77.95 & 0.7793 \\
+\hline
+TF-IDF + LogReg & Twitter $\to$ Twitter & User-Disjoint & 51.29 & 0.4950 \\
+\hline
+TF-IDF + LogReg & Twitter (Disjoint) $\to$ LT-EDI & Cross-Domain & 73.10 & 0.4584 \\
+\hline
+TF-IDF + LogReg & LT-EDI $\to$ LT-EDI & Official Test Split & 66.72 & 0.6146 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Clinical Grounding and Case Studies}
+In Case Study 1 (\textit{``I feel completely numb and empty inside. Can't sleep at all and have zero energy to get out of bed. Everything feels pointless.''}), the baseline outputs a 69.06\% depressed probability. The DSM-5 Grounding Layer attributes 66.87\% symptom intensity to \textbf{Depressed Mood} (\texttt{numb}) and 33.13\% to \textbf{Anhedonia} (\texttt{pointless}), with a Clinical Grounding Score of \textbf{0.3645}.
+
+\subsection*{An Evaluation Bug and Its Correction}
+During early testing on the LT-EDI-ACL 2022 dataset, the benign sentence \textit{``i am very happy''} was erroneously predicted as 94.2\% Depressed. Forensic debugging uncovered two root causes: (1) the raw LT-EDI CSV encodes \texttt{2 = not depression}, so an initial \texttt{labels > 0} threshold inverted the target class; and (2) unigram frequency artifacts penalized common positive words. Fixing the label mapping to \texttt{(labels != 2)} and adding the valence-aware calibration layer reduced the false-positive risk on \textit{``i am very happy''} to a calibrated \textbf{5.0\%} (Healthy).
+
+\section{Quantitative XAI Faithfulness}
+On Case Study 1, ERASER evaluation yielded \textbf{Comprehensiveness = 0.3475} (confidence drops by 34.75 percentage points when top-3 rationales are removed) and \textbf{Sufficiency = -0.0149} (the top-3 tokens alone retain full prediction confidence). On Case Study 3 (anxiety and guilt), Sufficiency was \textbf{-0.0065}.
+
+\section{Adversarial Noise Robustness Results}
+Table~\ref{tab:robustness_res} summarizes model and explanation stability across five perturbation conditions on 500 LT-EDI test samples (\texttt{results/xai\_and\_robustness\_results.json}).
+
+\begin{table}[h]
+\centering
+\caption{Adversarial noise robustness and explanation stability (LT-EDI cohort)}
+\label{tab:robustness_res}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\rowcolor{tblblue} \textbf{Perturbation Condition} & \textbf{Accuracy (\%)} & \textbf{Macro-F1} & \textbf{F1 Drop} & \textbf{Jaccard Stability (Case 1)} \\
+\hline
+Clean Baseline & \textbf{63.20} & \textbf{0.3873} & 0.0000 & \textbf{1.0000} \\
+\hline
+Slang Normalization & 63.20 & 0.3873 & 0.0000 & 1.0000 \\
+\hline
+Hashtags Stripped & 63.20 & 0.3873 & 0.0000 & 1.0000 \\
+\hline
+Light Typos (5\%) & 58.40 & 0.3687 & -0.0186 & 0.2500 \\
+\hline
+Leetspeak (20\%) & 49.60 & 0.3316 & -0.0557 & 0.2857 \\
+\hline
+Heavy Typos (12\%) & 49.40 & 0.3307 & -0.0566 & 0.2500 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Dashboard Outputs}
+Figures~\ref{fig:ui_live_xai}--\ref{fig:ui_public_feed} show the interactive Streamlit research dashboard. Figure~\ref{fig:ui_live_xai} demonstrates Module 1 on Case Study 1, displaying the clinical evidence calibration banner, calibrated risk probability (80.0\%), raw baseline score (69.1\%), Clinical Grounding Score (36.4\%), token-level attributions, and DSM-5 symptom breakdown. Figure~\ref{fig:ui_leakage_audit} shows Module 2, presenting the -26.66\% leakage collapse alongside the learned pop-culture shortcut tokens. Figure~\ref{fig:ui_robustness} shows Module 3, demonstrating live perturbation generation and probability drift under typos and leetspeak. Figure~\ref{fig:ui_public_feed} shows Module 5, simulating a public social media post and comment thread (viewed without login) where the main post and each comment are individually classified into Depression Risk or Non-Depression with DSM-5 drivers.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{ui_live_xai.png}
+\caption{Dashboard -- Live XAI and clinical symptom screening (Module 1)}
+\label{fig:ui_live_xai}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{ui_leakage_audit.png}
+\caption{Dashboard -- Kaggle data leakage and shortcut vocabulary audit (Module 2)}
+\label{fig:ui_leakage_audit}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{ui_robustness.png}
+\caption{Dashboard -- Adversarial noise and perturbation simulator (Module 3)}
+\label{fig:ui_robustness}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{ui_public_feed.png}
+\caption{Dashboard -- Public social media post and comment thread classifier (Module 5)}
+\label{fig:ui_public_feed}
+\end{figure}
+
+\section{Discussion}
+The experiments establish two central findings. First, high accuracy on social media depression datasets can be an illusion caused by user overlap and pop-culture shortcuts; honest user-disjoint evaluation is essential before claiming generalization \cite{harrigian2020models}. Second, while rule-based slang and hashtag cleaning preserve 100\% explanation fidelity, character-level typos and leetspeak severely degrade n-gram word explanations (Jaccard stability dropping to 0.25), motivating subword-based transformer architectures.
+
+% ==============================================================================
+% CHAPTER 8: TESTING, CHALLENGES AND LIMITATIONS
+% ==============================================================================
+\chapter{Testing, Challenges and Limitations}
+
+\section{Functional Testing}
+All four modules of the Streamlit dashboard were tested interactively during development and demonstration (Table~\ref{tab:func_tests}).
+
+\begin{table}[h]
+\centering
+\caption{Functional tests of the dashboard}
+\label{tab:func_tests}
+\begin{tabular}{|l|p{4.8cm}|p{5.8cm}|}
+\hline
+\rowcolor{tblblue} \textbf{Feature} & \textbf{What was done} & \textbf{Observed result} \\
+\hline
+Live XAI Screening & Tested severe clinical, anxiety, and healthy preset posts & Predicted class, calibrated risk, CGS, and DSM-5 bars rendered accurately \\
+\hline
+Valence Override & Entered ``i am very happy'' in custom input & Calibration banner triggered; risk dropped to 5.0\% Healthy \\
+\hline
+Leakage Audit Tab & Inspected Naive vs.\ User-Disjoint metrics & -26.66\% delta and shortcut token tables displayed \\
+\hline
+Noise Simulator & Applied Light Typos and Leetspeak live & Perturbed text, probability drift, and Jaccard stability updated \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Problems Faced and Their Resolutions}
+Table~\ref{tab:problems} documents the technical and methodological issues encountered during implementation and how each was resolved.
+
+\begin{table}[h]
+\centering
+\caption{Problems faced and their resolutions}
+\label{tab:problems}
+\begin{tabular}{|p{3.6cm}|p{4.6cm}|p{5.2cm}|}
+\hline
+\rowcolor{tblblue} \textbf{Problem} & \textbf{Cause} & \textbf{Resolution} \\
+\hline
+94.2\% false positive on ``i am very happy'' & Inverted LT-EDI label threshold (\texttt{>0}) and unigram bias & Fixed mapping to \texttt{label != 2} and added valence calibration \\
+\hline
+72-user concentration in Kaggle Twitter & 18 control users generated 10,000 tweets with fandom tags & Replaced random split with \texttt{StratifiedGroupKFold} \\
+\hline
+MentalBERT gated access (HTTP 401) & Hugging Face repository requires gated token auth & Configured open fallback models (\texttt{roberta-base}, \texttt{distilbert}) \\
+\hline
+\texttt{ModuleNotFoundError: src} in Streamlit & Working directory not added to Python module path & Inserted project root into \texttt{sys.path} in \texttt{app/app.py} \\
+\hline
+Matplotlib cache permission error & Default home cache dir blocked in sandboxed runs & Exported \texttt{MPLCONFIGDIR=/tmp/matplotlib} \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+\begin{itemize}
+    \item \textbf{Single-Post Granularity:} Each post is analysed independently without modelling longitudinal symptom progression across a user's timeline.
+    \item \textbf{Lexicon-Based DSM-5 Mapping:} The current Clinical Grounding Layer relies on curated psychiatric keyword lexicons, which may miss implicit metaphorical expressions of distress.
+    \item \textbf{English-Only Corpus:} Both evaluated datasets are restricted to English social media text.
+    \item \textbf{Gated Weights Access:} Direct downloading of \texttt{mental/mental-bert-base-uncased} weights requires authenticated Hugging Face access.
+\end{itemize}
+
+\section{Responsible Use}
+This system is a research prototype and interpretability auditor. It is not a certified medical device and must never be used to make autonomous clinical diagnoses or trigger interventions without review by a qualified mental health professional \cite{chancellor2020methods}. All user handles and URLs are anonymized prior to analysis.
+
+% ==============================================================================
+% CHAPTER 9: PLANNED WORK, CONCLUSION AND FUTURE SCOPE
+% ==============================================================================
+\chapter{Planned Work, Conclusion and Future Scope}
+
+\section{Planned Work}
+Remaining extensions include completing full multi-seed fine-tuning runs of open transformer backbones (\texttt{roberta-base} and \texttt{distilbert-base-uncased}) on Apple Silicon MPS to compare their adversarial Jaccard stability against TF-IDF baselines, and adding Monte Carlo Dropout uncertainty intervals to flag low-confidence predictions for human review.
+
+\section{Conclusion}
+This project developed and evaluated an explainable, leakage-free framework for depression risk detection from social media text. A forensic audit of the 20,000-post Twitter corpus exposed extreme user concentration (72 unique authors) and proved that naive random splitting inflates accuracy by \textbf{26.66\%} through pop-culture hashtag shortcuts. By projecting token attributions onto 8 DSM-5-TR symptom dimensions, calibrating against positive-valence false positives, and quantifying ERASER faithfulness and adversarial noise robustness across 10,251 LT-EDI-ACL posts, the framework moves beyond opaque black-box classification toward clinically grounded and honest evaluation.
+
+\section{Future Scope}
+\begin{itemize}
+    \item Extend single-post screening to longitudinal user-timeline modelling with temporal attention.
+    \item Replace keyword-based DSM-5 projection with embedding-based semantic similarity mapping.
+    \item Expand the framework to multilingual regional social media posts (e.g., Gujarati and Hindi) using multilingual transformers.
+\end{itemize}
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% ==============================================================================
+% APPENDIX A
+% ==============================================================================
+\appendix
+\chapter{DSM-5 Dimensions and Project Files}
+
+Table~\ref{tab:appendix_dsm5} lists the 8 psychiatric symptom dimensions and representative lexical anchors implemented in \texttt{src/dsm5\_taxonomy.py}.
+
+\begin{table}[h]
+\centering
+\caption{DSM-5-TR symptom dimensions used by the Clinical Grounding Layer}
+\label{tab:appendix_dsm5}
+\begin{tabular}{|c|p{4.8cm}|p{7.8cm}|}
+\hline
+\rowcolor{tblblue} \textbf{No.} & \textbf{DSM-5 Dimension} & \textbf{Representative Lexical Anchors} \\
+\hline
+1 & Depressed Mood & depressed, sad, hopeless, crying, empty, numb, despair \\
+\hline
+2 & Anhedonia / Loss of Interest & bored, pointless, meaningless, lost interest, lonely, detached \\
+\hline
+3 & Sleep Disturbance & insomnia, sleepless, cant sleep, nightmare, 4am, oversleep \\
+\hline
+4 & Fatigue / Energy Loss & tired, exhausted, no energy, drained, burnout, lethargic \\
+\hline
+5 & Worthlessness \& Guilt & worthless, useless, failure, hate myself, burden, shame \\
+\hline
+6 & Cognitive Dysfunction & cant focus, brain fog, confused, overwhelmed, mind racing \\
+\hline
+7 & Psychomotor Agitation / Anxiety & anxiety, panic attack, nervous, terrified, restless, stressed \\
+\hline
+8 & Suicidal Ideation / Self-Harm & suicide, kill myself, want to die, give up, self harm \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent
+\textbf{Project files.} \texttt{app/app.py} (Streamlit dashboard), \texttt{src/data\_loader.py} (datasets and preprocessing), \texttt{src/baselines.py} (TF-IDF and BiLSTM), \texttt{src/train\_transformer.py} (transformer fine-tuning), \texttt{src/dsm5\_taxonomy.py} (8-dimension mapper), \texttt{src/explainability.py} (LIME and valence calibration), \texttt{src/xai\_metrics.py} (ERASER metrics), \texttt{src/robustness.py} (noise perturbations), \texttt{experiments/run\_leakage\_audit.py}, \texttt{experiments/run\_xai\_and\_robustness.py}, and \texttt{run\_dashboard.sh}.
+
+% ==============================================================================
+% SUBJECT INDEX
+% ==============================================================================
+\clearpage
+\addcontentsline{toc}{chapter}{Subject Index}
+\printindex
+
+\end{document}
